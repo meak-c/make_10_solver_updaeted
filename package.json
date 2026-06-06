@@ -1,0 +1,11 @@
+{
+  "name": "make-10-solver",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Make 10 Solver PWA",
+  "main": "app.js",
+  "scripts": {
+    "test": "node test_solver.mjs"
+  },
+  "dependencies": {}
+}

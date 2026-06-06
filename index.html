@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Make 10 Solver - テンパズル超速解答器</title>
+  
+  <!-- SEO & PWA Meta Tags -->
+  <meta name="description" content="4つの数字から10（または任意の目標値）を作るパズルの解答を瞬時に見つけるPWAアプリです。オフラインでも超高速で動作します。">
+  <meta name="theme-color" content="#0a0c10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Make 10">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Style -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon"><i data-lucide="binary"></i></span>
+        <h1>Make 10 <span class="badge">PRO</span></h1>
+      </div>
+      <p class="subtitle">4枚のカードと四則演算で目標数を作ろう</p>
+    </header>
+
+    <main>
+      <!-- 設定セクション (目標値と枚数の設定) -->
+      <section class="card settings-section">
+        <div class="setting-row">
+          <label for="goal-input">
+            <i data-lucide="target"></i>
+            <span>目標値 (Goal)</span>
+          </label>
+          <div class="goal-input-wrapper">
+            <input type="number" id="goal-input" value="10" min="0" max="999" pattern="\d*">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="setting-row flex-column">
+          <label>
+            <i data-lucide="layers"></i>
+            <span>数字の枚数</span>
+          </label>
+          <div class="mode-selector" id="mode-selector">
+            <button class="mode-btn active" data-count="4">4枚</button>
+            <button class="mode-btn" data-count="5">5枚</button>
+            <button class="mode-btn" data-count="6">6枚</button>
+            <button class="mode-btn" data-count="7">7枚</button>
+            <button class="mode-btn" data-count="8">8枚</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数字入力セクション -->
+      <section class="card numbers-section">
+        <div class="section-title">
+          <i data-lucide="layout-grid"></i>
+          <h2>数字を入力</h2>
+        </div>
+        <div class="number-inputs-container" id="number-inputs-container">
+          <!-- JSで動的に追加されます -->
+        </div>
+
+        <div class="quick-presets">
+          <span class="preset-label">人気の難問:</span>
+          <div class="preset-buttons">
+            <button class="btn-preset" data-nums="1,3,3,7">1, 3, 3, 7</button>
+            <button class="btn-preset" data-nums="3,4,7,8">3, 4, 7, 8</button>
+            <button class="btn-preset" data-nums="1,1,5,8">1, 1, 5, 8</button>
+            <button class="btn-preset" data-nums="3,3,8,8" data-goal="24">3, 3, 8, 8 (Goal 24)</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="clear-btn" class="btn btn-secondary">
+            <i data-lucide="trash-2"></i> クリア
+          </button>
+          <button id="solve-btn" class="btn btn-primary">
+            <i data-lucide="cpu"></i> 解く
+          </button>
+        </div>
+      </section>
+
+      <!-- 結果セクション -->
+      <section class="card results-section hidden" id="results-card">
+        <div class="section-title">
+          <i data-lucide="sparkles"></i>
+          <h2 id="results-count">解答</h2>
+        </div>
+        <div id="solutions-list" class="solutions-list">
+          <!-- JSで動的に追加されます -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="pwa-status" id="pwa-status">
+        <i data-lucide="wifi"></i> オフライン動作対応
+      </p>
+      <button id="install-btn" class="btn-install hidden">
+        <i data-lucide="download"></i> アプリをインストール
+      </button>
+    </footer>
+  </div>
+
+  <!-- App logic -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
